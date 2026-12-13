@@ -14,6 +14,9 @@ website:
   # Link previews (LinkedIn, Slack, iMessage). og-image.png is a 1200x630 shot of
   # _source/og-card.html, a local-only mirror of the splash.
   site-url: https://storytelling.richardrabil.com/
+  # Quarto writes index.llms.md (the page as Markdown) and llms.txt (an
+  # index for AI tools). The "Use with AI" menu links to both.
+  llms-txt: true
   description: "Four tools for game writing selected, tested hands-on for 40+ hours, and scored against priorities from a 33-person industry survey."
   image: og-image.png
   open-graph:
@@ -71,6 +74,13 @@ format:
     # not after About the Author at the bottom of the page.
     reference-location: section
     lang: en
+
+# The Docs That Work kit's "Use with AI" menu (_extensions/use-with-ai).
+# true shows all five options. The menu sits in the splash, beside "See
+# the results" (sections/splash.qmd).
+filters:
+  - use-with-ai
+use-with-ai: true
 
 crossref:
   fig-title: Figure

@@ -1,0 +1,7 @@
+title: Use with AI
+author: Docs That Work Kit
+version: 1.0.0
+quarto-required: ">=1.9.0"
+contributes:
+  filters:
+    - use-with-ai.lua
