@@ -353,6 +353,30 @@ figcaption,
   }
 }
 
+// "Use with AI" menu (_extensions/use-with-ai): the site's colors, and in
+// the splash, a ghost pill beside "See the results".
+.uwa {
+  --uwa-text: #{$paper};
+  --uwa-muted: #{$dim};
+  --uwa-bg: #{$surface};
+  --uwa-border: #333333;
+  --uwa-hover: #222222;
+  --uwa-focus: #{$accent-text};
+  --uwa-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.7);
+}
+
+.splash-actions .uwa .uwa-trigger {
+  min-height: 56px;
+  padding: 0 26px;
+  border: 1px solid $paper;
+  border-radius: 999px;
+  background: transparent;
+  font-size: 16px;
+  gap: 10px;
+  &:hover { background: $paper; color: $ink; }
+}
+.splash-actions .uwa.uwa-open .uwa-trigger { background: $paper; color: $ink; }
+
 .splash-graphic {
   flex: 1 1 420px;
   min-width: 0;

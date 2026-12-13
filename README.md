@@ -13,6 +13,15 @@ quarto render                 # builds the site into _site/
 quarto publish gh-pages       # renders and pushes the site to the gh-pages branch
 ```
 
+## Use with AI menu
+
+The splash has a "Use with AI" menu beside "See the results". People can copy the page as Markdown, open the Markdown version or `llms.txt`, or open the page in ChatGPT or Claude.
+
+- The menu comes from the Docs That Work kit. Its files are in `_extensions/use-with-ai/`. Do not edit them here. Copy them again from the kit when the kit changes.
+- `filters` and `use-with-ai` in `_quarto.yml` turn it on. `use-with-ai: true` shows all five options. A list, such as `[view-markdown, view-llms-txt]`, shows only those options.
+- The menu links to `index.llms.md` and `llms.txt`. Quarto writes both because `website: llms-txt: true` is set. This needs Quarto 1.9 or later (`quarto --version`).
+- The empty `<div data-use-with-ai></div>` in `sections/splash.qmd` sets where the menu goes. `editorial.scss` gives it the site's colors and the pill shape.
+
 ## Accessibility check
 
 After each publish, run [Pa11y](https://pa11y.org/) against the live site. It checks the page as a browser sees it, after scripts run, against WCAG 2 AA:
