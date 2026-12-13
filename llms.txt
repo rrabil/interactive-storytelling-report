@@ -1,0 +1,7 @@
+# Richard Rabil, Jr.
+
+> Four tools for game writing selected, tested hands-on for 40+ hours, and scored against priorities from a 33-person industry survey.
+
+## Pages
+
+- [An Evaluation of Software Tools for Interactive Storytelling](https://storytelling.richardrabil.com/index.llms.md)
