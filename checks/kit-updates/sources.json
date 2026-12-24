@@ -1,0 +1,45 @@
+{
+  "sources": [
+    {
+      "name": "Docs That Work kit",
+      "repo": "rrabil/docs-that-work-kit",
+      "reviewed": "4dfbdc9070f7d54ba0cb6f62c29048b4fbd02b66",
+      "watch": [
+        "generators/quarto",
+        "menu",
+        "template",
+        "release-notes",
+        "changelog"
+      ],
+      "copies": [
+        {
+          "from": "generators/quarto/_extensions/use-with-ai/_extension.yml",
+          "to": "_extensions/use-with-ai/_extension.yml"
+        },
+        {
+          "from": "generators/quarto/_extensions/use-with-ai/use-with-ai.css",
+          "to": "_extensions/use-with-ai/use-with-ai.css"
+        },
+        {
+          "from": "generators/quarto/_extensions/use-with-ai/use-with-ai.js",
+          "to": "_extensions/use-with-ai/use-with-ai.js"
+        },
+        {
+          "from": "generators/quarto/_extensions/use-with-ai/use-with-ai.lua",
+          "to": "_extensions/use-with-ai/use-with-ai.lua"
+        },
+        {
+          "from": "template/.github/workflows/release-notes.yml",
+          "to": ".github/workflows/release-notes.yml"
+        }
+      ]
+    },
+    {
+      "name": "Shared skills library",
+      "repo": "rrabil/skills",
+      "reviewed": "4542cbba4bc4a00132c5a2b72faac2c1a35c1ac5",
+      "watch": ["skills"],
+      "copies": []
+    }
+  ]
+}

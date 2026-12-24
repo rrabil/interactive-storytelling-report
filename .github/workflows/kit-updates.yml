@@ -1,0 +1,69 @@
+name: Kit and skills updates
+
+# Weekly check for changes in the two repos that this site depends on:
+# the Docs That Work kit and the shared skills library. A change opens (or
+# updates) one GitHub issue labeled "kit-updates", which closes itself once the
+# changes are handled. It never changes the site or blocks a deploy. On a pull
+# request that edits this check, it only writes a summary on the run page and
+# opens no issue. See checks/kit-updates/README.md.
+
+on:
+  schedule:
+    - cron: "37 12 * * 1"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/kit-updates.yml"
+      - "checks/kit-updates/**"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  kit-updates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Compare with the kit and the skills library
+        id: check
+        run: |
+          code=0
+          node checks/kit-updates/check.mjs --report kit-updates-report.md || code=$?
+          if [ "$code" -gt 1 ]; then exit "$code"; fi
+          cat kit-updates-report.md >> "$GITHUB_STEP_SUMMARY"
+          echo "updates=$code" >> "$GITHUB_OUTPUT"
+
+      - name: Open, update, or close the issue
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UPDATES: ${{ steps.check.outputs.updates }}
+        run: |
+          gh label create kit-updates --color 1D76DB \
+            --description "The kit or the skills library has changes to review" 2>/dev/null || true
+          existing=$(gh issue list --label kit-updates --state open --json number --jq '.[0].number // empty')
+          if [ "$UPDATES" = "1" ]; then
+            {
+              echo "The Docs That Work kit or the shared skills library has changes that this site might need. The live site still works as it is. This issue closes itself on the next run after the changes are handled (see \`checks/kit-updates/README.md\`)."
+              echo
+              cat kit-updates-report.md
+              echo
+              echo "Run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+            } > issue-body.md
+            if [ -n "$existing" ]; then
+              gh issue edit "$existing" --body-file issue-body.md
+            else
+              gh issue create --title "The kit or skills library has updates to review" \
+                --label kit-updates --body-file issue-body.md
+            fi
+          elif [ -n "$existing" ]; then
+            gh issue close "$existing" --comment "This site is up to date with the kit and the skills library as of $(date -u +%Y-%m-%d)."
+          fi

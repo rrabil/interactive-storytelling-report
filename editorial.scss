@@ -105,7 +105,8 @@ a {
 }
 
 // Navbar items (order set in _quarto.yml): the phone menu lists every section,
-// while the desktop bar keeps five. Quarto collapses the navbar below 992px.
+// while the desktop bar keeps six (Results, Report, Appendices, Making Of, About,
+// Revision history). Quarto collapses the navbar below 992px.
 #navbarCollapse .navbar-nav > li {
   @media (min-width: 992px) {
     &:nth-child(1), &:nth-child(3), &:nth-child(n+5):nth-child(-n+11) { display: none; }
@@ -477,4 +478,54 @@ body.splash-in-view #quarto-toc-toggle {
   display: flex;
   flex-wrap: wrap;
   gap: 10px 28px;
+}
+
+// ---------------------------------------------------------------- revision history (2026)
+
+// Each month: a label column (New, Improved, Fixed) beside its items. Pandoc
+// puts the label and its list side by side inside .revision-table.
+#revision-history h3 {
+  font-family: $headings-font-family;
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.2;
+  margin-top: 2.5rem;
+  padding-bottom: 6px;
+  border-bottom: 1px solid $rule;
+}
+
+.revision-table {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 12px 20px;
+  margin: 1.25rem 0 0;
+  > ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  > ul > li + li {
+    margin-top: 0.6rem;
+  }
+}
+
+.revision-group {
+  @include label;
+  font-size: 13px;
+  padding-top: 3px;
+  p { margin: 0; }
+  strong {
+    color: $accent-text;
+    font-weight: 500;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .revision-table {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .revision-group {
+    margin-top: 0.75rem;
+  }
 }
