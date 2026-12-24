@@ -28,7 +28,8 @@ website:
     card-style: summary_large_image
   # One list serves both layouts: editorial.scss hides the phone-only items
   # (positions 1, 3, 5-11) on desktop and the desktop-only items (2, 4) in the
-  # phone menu, so the order here matters.
+  # phone menu, so the order here matters. Revision history is position 15:
+  # shown on desktop and in the phone menu.
   navbar:
     left:
       - text: Home
@@ -59,6 +60,8 @@ website:
         href: index.qmd#making-of
       - text: About
         href: index.qmd#about
+      - text: Revision history
+        href: index.qmd#revision-history
 
 format:
   html:

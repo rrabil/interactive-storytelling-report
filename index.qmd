@@ -33,3 +33,5 @@ image-alt: "Title card: An Evaluation of Software Tools for Interactive Storytel
 {{< include sections/appendix-c.qmd >}}
 
 {{< include sections/making-of.qmd >}}
+
+{{< include sections/revision-history.qmd >}}

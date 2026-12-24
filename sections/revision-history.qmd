@@ -1,0 +1,40 @@
+## Revision history {.unnumbered #revision-history}
+
+The research findings are from the original study and do not change. This list records changes to the 2026 web edition: new features, corrections, and accessibility fixes. It is updated once a month when there are changes.
+
+### December 2026
+
+::: {.revision-table}
+::: {.revision-group}
+**New**
+:::
+
+- A **Use with AI** menu in the opening screen. You can copy the report as Markdown, open it in ChatGPT or Claude, or open `llms.txt`.
+:::
+
+### November 2026
+
+::: {.revision-table}
+::: {.revision-group}
+**New**
+:::
+
+- Published the 2026 web edition of the report at storytelling.richardrabil.com.
+- Added a full menu on phones, and Home in the Contents sidebar.
+- Added a site icon and an "Under the hood" part to Making Of.
+
+::: {.revision-group}
+**Improved**
+:::
+
+- All figures have readable names and descriptive alt text for screen readers.
+- Split the Section 4.2 matrix into two smaller tables, and set a minimum size for figures.
+- Tightened Making Of, About the Author, and the opening of the Conclusion.
+
+::: {.revision-group}
+**Fixed**
+:::
+
+- Fixed 39 accessibility errors that the Pa11y check found.
+- The Bibliography is back as Section 7, after the Conclusion.
+:::
