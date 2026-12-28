@@ -2,8 +2,8 @@
 # workflow, so a fix in the kit reaches this site without a sync.
 # Keep the kit ref in `uses:` and `kit-ref:` the same.
 #
-# deploy: false for now. Turn it on only after the GitHub Pages source
-# is set to GitHub Actions (see the pull request description).
+# deploy: true publishes the site after each merge to main. It needs the
+# GitHub Pages source set to GitHub Actions first.
 name: Check and deploy
 
 on:
@@ -23,7 +23,7 @@ jobs:
     with:
       kit-repo: rrabil/docs-that-work-kit
       kit-ref: main
-      deploy: false
+      deploy: true
       vale-paths: "README.md AGENTS.md"
     permissions:
       contents: read
