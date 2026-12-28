@@ -1,6 +1,7 @@
 project:
   post-render:
     - python3 scripts/absolute-md-links.py
+    - python3 scripts/agent-pointers.py https://storytelling.richardrabil.com/
   type: website
   output-dir: _site
   render:
