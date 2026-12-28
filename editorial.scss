@@ -197,6 +197,12 @@ figcaption,
   border: 1px solid $rule;
 }
 
+// Figure 7 (Chat Mapper simulator) has see-through areas and dark callout text.
+// A light backdrop keeps that text readable on the black page.
+#fig-chatmapper-sim img {
+  background-color: #f3efe6;
+}
+
 // Size floor: on desktop, figures keep their Word-layout width (a % of the column).
 // Below desktop they never shrink under 480px, or the full column on screens narrower
 // than that. min-width wins over the inline width, so small screenshots grow on
