@@ -78,6 +78,7 @@ Do not edit these files here. Change the original in the kit, then copy it again
 | `_extensions/use-with-ai/use-with-ai.js` | `generators/quarto/_extensions/use-with-ai/use-with-ai.js` |
 | `_extensions/use-with-ai/use-with-ai.lua` | `generators/quarto/_extensions/use-with-ai/use-with-ai.lua` |
 | `.github/workflows/release-notes.yml` | `template/.github/workflows/release-notes.yml` |
+| `scripts/agent-pointers.py` | `generators/quarto/agent-pointers.py` |
 
 `checks/kit-updates/sources.json` lists these copies, and the check compares them each week. Two other files were copied from the kit's `template/.github/` folder, `pull_request_template.md` and `release.yml`. The check reports any change in the kit's `template/` folder, so a change to them shows up there.
 
