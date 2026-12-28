@@ -1,0 +1,31 @@
+# Thin caller: the checks and the deploy live in the kit's reusable
+# workflow, so a fix in the kit reaches this site without a sync.
+# Keep the kit ref in `uses:` and `kit-ref:` the same.
+#
+# deploy: false for now. Turn it on only after the GitHub Pages source
+# is set to GitHub Actions (see the pull request description).
+name: Check and deploy
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-and-check:
+    uses: rrabil/docs-that-work-kit/.github/workflows/build-and-check.yml@main
+    with:
+      kit-repo: rrabil/docs-that-work-kit
+      kit-ref: main
+      deploy: false
+      vale-paths: "README.md AGENTS.md"
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

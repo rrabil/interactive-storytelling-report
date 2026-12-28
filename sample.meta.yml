@@ -1,0 +1,31 @@
+# Facts about this site. The kit's checks read this file.
+schema_version: 1
+
+id: interactive-storytelling-report
+title: "An Evaluation of Software Tools for Interactive Storytelling"
+description: "A 2026 web edition of Richard Rabil's 2012 report. It compares four tools for writing branching game stories."
+
+practice: Technical Communication
+type: report
+years: "2012-2026"
+role: Author and maintainer
+audience: Game writers, designers and people who choose writing tools
+
+tags:
+  - quarto
+
+links:
+  live: https://storytelling.richardrabil.com
+  repo: https://github.com/rrabil/interactive-storytelling-report
+
+generator: quarto
+origin: repo
+status: published
+updated: "2026-12-28"
+ai_disclosure: "Richard directed the work, reviewed and selected the designs, edited the copy, and added new copy based on what is new in this report."
+
+llms_txt_url: https://storytelling.richardrabil.com/llms.txt
+twin_url_pattern: "{stem}.llms.md"
+page_style: flat
+top_pages:
+  - /
