@@ -41,7 +41,7 @@ It uses two shared repos:
 
 ## How the site is published
 
-Publishing is manual. Merging a pull request does not change the live site.
+Merging a pull request to `main` publishes the site automatically. Opening or merging a pull request does not change the live site until it is merged to `main`.
 
 1. Run `quarto render` to build the site into `_site/`. Check the page in a browser at a desktop width and a phone width.
 2. Run `quarto publish gh-pages`. This renders the site and pushes it to the `gh-pages` branch. The file `CNAME` is in `_quarto.yml` so the custom domain is kept on every publish.
@@ -101,7 +101,7 @@ Neither workflow changes the live site. Publishing stays manual.
 
 - `quarto render` builds the site into `_site/`.
 - `quarto preview` shows a live preview while you edit.
-- `quarto publish gh-pages` publishes the site. Richard runs this, by hand.
+- Merging to `main` publishes the site through the shared workflow. `quarto publish gh-pages` is no longer used.
 - `node checks/kit-updates/check.mjs` compares this repo with the kit and the skills library. Exit code 0 means nothing is new.
 
 ## Attribution
