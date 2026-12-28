@@ -1,4 +1,6 @@
 project:
+  post-render:
+    - python3 scripts/absolute-md-links.py
   type: website
   output-dir: _site
   render:

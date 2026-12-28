@@ -36,7 +36,7 @@ It uses two shared repos:
 - Do not change the report's findings. Do not reword the existing text unless Richard asks. The sections in `sections/` are the 2012 text, with the 2026 edits listed in "Changes in the 2026 edition" in `making-of.qmd`.
 - Leave the new text in `sections/revision-history.qmd` in plain words. The weekly job adds entries above the existing ones.
 - Do not edit the copied kit files in this repo. If one needs a change, change it in the kit, then copy it again. The copies are listed below.
-- Do not add the kit's shared build checks (`ci.yml`). They do not support Quarto yet.
+- The shared build and check workflow is in `.github/workflows/site.yml`. It calls the kit's `build-and-check.yml`, which builds the site and runs the kit's checks. Keep `deploy: false` until the GitHub Pages decision is made (see the pull request for step 4).
 - Do not add lines to `CHANGELOG.md` in a pull request. The weekly job adds one line for each change after the merge.
 
 ## How the site is published
